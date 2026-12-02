@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🐳 Docker Hub 镜像主页
+    url: https://hub.docker.com/r/sloth2088/bytemuse
+    about: 查看最新镜像标签与部署说明

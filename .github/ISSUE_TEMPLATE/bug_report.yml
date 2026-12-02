@@ -1,0 +1,26 @@
+name: 🐞 Bug 报告
+description: 反馈运行报错、功能异常或兼容性问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 镜像版本
+      description: 例如 v1.32.0-plus.1.3 / latest
+      placeholder: v1.32.0-plus.1.3
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请简要描述发生了什么问题，以及预期行为是什么
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / 截图
+      description: 如有报错日志请粘贴（注意隐藏个人 Cookie / Token / 密码等敏感信息）
+      render: text
