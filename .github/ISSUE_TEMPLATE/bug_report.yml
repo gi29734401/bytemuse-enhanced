@@ -7,8 +7,8 @@ body:
     id: version
     attributes:
       label: 镜像版本
-      description: 例如 v1.32.0-plus.1.3 / latest
-      placeholder: v1.32.0-plus.1.3
+      description: 例如 v1.34.1-plus.1 / latest
+      placeholder: v1.34.1-plus.1
     validations:
       required: true
   - type: textarea
