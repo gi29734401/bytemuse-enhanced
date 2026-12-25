@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.34.1--plus.1-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.1-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,40 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.1] - 2026-12-25
+
+#### 🚀 完整同步官方原版 v1.35.0 全部 4 项更新
+- **BT 磁力下载保留外挂字幕**：在 `downloadclient/__init__.py` 新增 `is_subtitle_file` 白名单（支持 `.srt`/`.ass`/`.ssa`/`.vtt`/`.webvtt`/`.sub`/`.idx`/`.sup`/`.mks` 等 18 种格式，不区分大小写），qBittorrent、Transmission 与迅雷按最小体积过滤广告小文件时自动放行外挂字幕。
+- **Agent 原生 Google Gemini 接口**：新增 `app/agent/gemini.py` 与公共 `app/agent/sse.py`（Anthropic 同步复用），`config.py` 新增 `AGENT_GEMINI_URL` / `AGENT_GEMINI_MODEL` / `AGENT_GEMINI_API_KEY`，支持 `/api/v1/agent/models` 拉取 Gemini 模型列表及 Web 面板独立配置；同时修复多轮工具调用消息透传，完整保留并行调用顺序与 `thoughtSignature`。
+- **Agent「测试连接」升级与 Nginx 超时对齐**：新增 `POST /api/v1/agent/test-connection` 两轮只读 `connection_probe` 工具调用探针（单轮超时 60s，建连超时自动重试 1 次），明确区分建连超时、代理/证书错误、读超时与 HTTP 429 限流；内置 `nginx.conf` 同步为该接口单独配置 `180s` 读取超时。
+- **对外 MCP 服务安全加固与只读模式**：`MCP_ENABLE` 默认关闭并停用 `SECRET_KEY` 鉴权，改用独立 `MCP_API_KEY`（`GET /api/v1/config/mcp-key`、`secrets.compare_digest` 校验、支持 `Bearer` / `X-API-KEY` / `?apikey=`）及 `MCP_READ_ONLY` 默认只读工具白名单；补齐 `Origin` 来源校验（Nginx `Host` 改为 `$http_host` 保留端口）、MCP 协议版本校验及严格 JSON-RPC 2.0 请求/通知规范；Web 设置页新增「对外 MCP 服务安全配置」卡片支持一键生成/重置密钥、测试连接与复制 `mcpServers` 客户端配置。
+
+---
+
+### 🌟 [v1.34.1-plus.2] - 2026-12-25
+
+#### 🛡️ 4 层 PT 零做种死种拦截
+- **全站适配器 + 入口层协同拦截**：在 M-Team、肉丝（API Key / Cookie 双模）、NicePT、PTT 适配器以及 `services.search_torrents`、`find_torrent`、`download_torrent` 硬门禁中过滤 `seeders <= 0` 的 PT 死种（保留 BT / JavDB 磁链，避免误杀未提供做种数的磁力资源）。
+
+#### 🔎 东京热无连字符番号、JavDB 大小写兼容与订阅核验
+- **东京热 `kXXXX` / `nXXXX` 番号解析**：识别 `k1179`、`n1234`、`tokyo-hot-k1179` 等无连字符番号（不再误插横杠为 `K-1179`），种子标题提取同步兼容。
+- **JavDB 大小写不敏感匹配**：API 搜索 `crawler_api` 与网页搜索 `html_to_detail_url` 统一忽略大小写匹配。
+- **杜绝假订阅成功与重复空刮**：无种自动订阅及「加入订阅」按钮均核验真实返回值并二次查库确认；元数据未命中时如实提示并跳过空卡片重复刮削。
+- **Agent 精确查订阅**：`query_subscribes` 新增 `keyword` 与 `limit` 参数，避免订阅数过多时列表被截断。
+
+#### 🧵 Telegram 转发图文与引用回复自动识别番号
+- **引用 / 跨频道引用裸指令识别**：支持引用消息（`quote` / `external_reply` / `reply_to_message`）后直接发送 `下载`、`洗版`、`查片`、`订阅` 或 `/find`、`/info`（含「帮我下载」「下载这个」等口语变体），自动提取番号执行，并将引用上下文透传给 Agent。
+- **转发图文卡片自动选种**：放开接收 `photo`、`video`、`document`、`animation` 的 `caption` 与隐藏超链；识别到单个番号直接弹出选种求片，多番号弹出快捷按钮选择，排除 `8KVR` / `1080P` / 日期 / 模型名等干扰词。
+
+#### 🌸 `/av` 女优档案与 `/daily` 推荐优化
+- **`/av` 崩溃修复与中文译名映射**：修复本地兜底误用 `Code.id` / `Code.image` 及 `primary.meta` 为 `None` 导致的报错与异常消息二次转义；新增中文译名经维基跨语言链接自动映射日文原名，并补齐维基基础参数兜底。
+- **`/daily` 避开已订阅 & 按钮实时同步**：「今晚看点啥」优先过滤已订阅影片，缺失标签时自动以 JavDB 标签兜底；`/daily` 与 `/info` 卡片及按钮实时反映 `SUBSCRIBE` 状态，点击订阅后原地刷新为 `✅ 已在订阅`。
+
+#### 🌐 AI 短标题翻译防误杀
+- **取消 `< 5` 字一刀切拦截**：仅在简介 `< 10` 字，或原文 ≥20 字但译文被截短至 `< 4` 字时触发过短拦截（保留空输出、拒答话术与日文假名残留检测），日志输出具体拦截原因与长度。
+
+---
 
 ### 🌟 [v1.34.1-plus.1] - 2026-12-18
 
