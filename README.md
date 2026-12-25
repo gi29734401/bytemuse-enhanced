@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.1-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.2-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,17 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.2] - 2026-12-25
+
+#### 🐙 GitHub Issue 24 小时增量监控与 Telegram Bot 全流程处理
+- **可选配置项（零硬编码）**：新增 `GITHUB_ISSUE_REPO`、`GITHUB_TOKEN`（敏感字段不回传前端、留空不覆盖）与 `GITHUB_ISSUE_CHECK_CRON`（默认 `*/30 * * * *`），未配置时完全静默零侵入。
+- **增量监控引擎**：新增 `app/modules/github_issues.py`，状态持久化至 `/data/github_issue_monitor.json`；首次初始化静默建立基线不刷屏，后续仅在发现新 Open Issue 或外部新评论（自动过滤仓库所有者自评）时向 Telegram 主私聊推送卡片与快捷操作按钮。
+- **Telegram `/issue` 指令与按钮回调**：支持 `/issue`（列表）、`/issue <编号>`（详情）、`/issue reply <编号> <内容>`、`/issue close/reopen <编号> [附言]`、`/issue check`（立即巡检），以及 `查看详情` / `关闭 Issue` / `重新打开` / `立即巡检` 内联按钮（严格白名单鉴权）。
+- **Agent / MCP 新增 4 个工具**：`list_github_issues`、`view_github_issue`（纳入 MCP 只读白名单，只读 `24/38`）、`comment_github_issue`、`close_github_issue`；支持在 Telegram 直接用自然语言查询、回复或关闭 Issue。
+- **Web 设置页新增配置面板**：在【设置】新增「🐙 GitHub Issue 监控与 Bot 处理」卡片，支持保存仓库/Cron/最小权限 PAT 及一键触发巡检。
+
+---
 
 ### 🌟 [v1.35.0-plus.1] - 2026-12-25
 
