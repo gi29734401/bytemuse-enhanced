@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.2-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.3-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,13 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.3] - 2026-12-25
+
+#### 🩹 热修复：Cython 嵌套 Pydantic 模型 `ForwardRef` 报错
+- **修复 PT 搜种 `EnhancedTorrent` 构造异常**：为 `main_core.py` 中函数内嵌套定义的 `EnhancedTorrent`（及 `JavdbCaptchaLoginRequest`）显式调用 `update_forward_refs(...)`，彻底解决 Cython 编译后 `Optional[int]` / `Optional[str]` 变成未解析 `ForwardRef` 导致 M-Team / NicePT / 肉丝搜到种子时抛 `ConfigError` 误返回 `0 个种子` 的问题。
+
+---
 
 ### 🌟 [v1.35.0-plus.2] - 2026-12-25
 
