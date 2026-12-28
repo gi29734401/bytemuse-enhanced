@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.3-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.4-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,18 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.4] - 2026-12-28
+
+#### 🔒 彻底脱敏与单层镜像重打包
+- **移除硬编码地址并改为可选配置**：新增 `EMBY_EXTERNAL_URL`（默认留空，可在 Web 设置页 Emby 栏配置；未配置时不替换播放链接），并清除全部历史硬编码私有反代地址（改用用户通用 `PROXY` 直连）；示例话题 ID 改为通用占位符。
+- **单层压平镜像**：彻底重建为单层镜像并清理旧历史标签，确保镜像层中不残留任何旧版本敏感字符串。
+
+#### 🎭 演员无头像自动兜底与回填
+- **新人演员头像兜底**：当 AVBase 未提供演员头像（`image_url` 为空）时，自动从该演员单人作品（优先）或参演作品中选取封面图作为兜底头像。
+- **历史空头像自动回填**：`fill_lack_actors` 与 `fill_lack_actors_by_list` 在同步演员时自动检测并回填库内 `photo` 为空的已有记录。
+
+---
 
 ### 🌟 [v1.35.0-plus.3] - 2026-12-25
 
