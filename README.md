@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.12-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.13-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,16 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.13] - 2026-12-29
+
+#### 🛠️ 修复下载推送误判、补齐 qB 诊断日志与精简设置页
+- **修复手动下载失败误标 `COMPLETE`**：修正 `wrapped_manual_dl` 里的状态兜底判断，推送失败时不再误报成功或修改订阅状态，并输出明确告警日志。
+- **支持 qBittorrent 免密与返回值校验**：只要填写 URL 即可初始化客户端（支持局域网免验证模式），并严格校验 `torrents_add` 返回值，拒绝添加（如 `"Fails."`）时记录错误并返回失败。
+- **补齐下载推送诊断日志**：种子下载失败或未找到可用下载器时，均输出带 `【下载推送】` 前缀的明确错误日志，方便在日志筛选中直接定位。
+- **精简系统设置页**：默认对未配置 `GITHUB_ISSUE_REPO` / `GITHUB_TOKEN` 的用户隐藏 `GitHub Issue 监控` 页签（已配置环境自动显示，也可通过 `?cat=system&tab=github` 显式调出）。
+
+---
 
 ### 🌟 [v1.35.0-plus.12] - 2026-12-29
 
