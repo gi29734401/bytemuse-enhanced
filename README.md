@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.10-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.11-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,14 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.11] - 2026-12-28
+
+#### ✨ OTA 更新自动就绪刷新与设置页位置记忆
+- **OTA 更新/回滚完成后智能轮询并自动刷新**：点击更新或回滚后显示重启等待状态条并锁定操作按钮，持续轮询 `/api/v1/ota/status` 直至新版本服务就绪后自动刷新页面，避免固定延时撞上重启 502。
+- **设置页分类与子标签持久化到 URL 参数**：`系统设置` 页通过 `?cat=<category>&tab=<tab>` 同步当前位置，手动刷新或 OTA 自动刷新后均停留在原设置页。
+
+---
 
 ### 🌟 [v1.35.0-plus.10] - 2026-12-28
 
