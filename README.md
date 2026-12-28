@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.4-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.5-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,17 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.5] - 2026-12-28
+
+#### 🧩 前端彻底原生化：下线全部外挂脚本与悬浮挂件
+- **基于 React 19 + Vite + Tailwind + shadcn/ui 原生重构**：完整移除 `restore_translation.js` 悬浮挂件及 `/data/*.js` 运行时覆盖注入机制，启动时自动清理历史 Service Worker 缓存与残留引用。
+- **新增侧边栏原生「频控与巡检」页面**（`/rate-limit`）：整合订阅巡检断点续搜控制台（暂停/继续/启动/停止/重置）、全站防频控状态监控与一键解封、PT 站实时滑动窗口遥测与诊断快照、策略参数与站点检索范围独立开关；订阅页同步新增实时进度条。
+- **设置页重构为 7 大分类 + 二级子标签**：覆盖站点与刮削（PT 分站代理 / JavDB 图形验证码登录 / 全局过盾）、下载与网盘（qB / TR 独立开关与默认下载器）、媒体库（含可选 `EMBY_EXTERNAL_URL`）、通知与推送（5 话题分流 / 并行群组一键补建 / 内置推送格式模板编辑器 / 微信）、AI/翻译/MCP（一键修复异常翻译 & 自定义翻译提示词 / 独立 Agent 3 协议与两轮测试连接 / 对外 MCP 安全配置）、订阅与规则、系统与扩展（含 GitHub Issue 监控）。
+- **原生增强搜索、卡片与日志页**：`Torrent` 支持主副标题分行、下载人数、体积自适应、已入库标记、详情与复制链接；`CodeCard` 内置 `JP` 按钮恢复日文原名；`Logs` 集成 9 大功能筛选、总行数统计与历史日志加载。
+- **主题与体验优化**：补齐 `color-scheme: light dark` 与无障碍表单标签/密码显隐切换；右上角版本号链接修正为 `sloth2088/bytemuse/tags`。
+
+---
 
 ### 🌟 [v1.35.0-plus.4] - 2026-12-28
 
