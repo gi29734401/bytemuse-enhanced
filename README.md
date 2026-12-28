@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.5-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.6-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,16 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.6] - 2026-12-28
+
+#### 🛡️ 原生兼容 TRAWL 与 FlareSolverr v1 过盾引擎
+- **新增统一过盾客户端 `app/modules/ladysite/bypass.py`**：同时支持 **TRAWL**（`POST /v1` 与原生 `POST /scrape`）、**FlareSolverr v1** 与旧版 `CloudflareBypassForScraping`（`GET /html?url=...`），直连局域网/Docker 过盾服务不走全局 `PROXY`。
+- **全站 4 大爬虫统一接入**：JavLibrary、AVBase、Jable、JavDB（保留 `javdb_limiter` 限流与 429 冷却）全部优先走 `FLARE_SOLVERR_URL`、失败自动回退 `BYPASS_URL`。
+- **智能协议自动识别**：直接将 TRAWL / FlareSolverr 地址填入旧的 `BYPASS_URL` 时，遇到 `/html` 返回 404/405 会自动切换 `/v1` 协议并缓存。
+- **新增测试接口与 UI**：新增 `POST /api/v1/test_bypass`；Web「设置 → 站点与刮削 → 全局代理与过盾」将 `TRAWL / FlareSolverr 地址` 置顶并新增「测试过盾连接」按钮。
+
+---
 
 ### 🌟 [v1.35.0-plus.5] - 2026-12-28
 
