@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.8-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.9-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,18 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.9] - 2026-12-28
+
+#### 🚀 极简 OTA 更新面板与定时检查/自动更新
+- **新增定时检查与自动更新功能**：
+  - 新增配置项 `OTA_AUTO_CHECK_ENABLE`（定时检查开关）、`OTA_AUTO_UPDATE_ENABLE`（自动热更开关）与 `OTA_CHECK_CRON`（默认每天 `04:00`），集成至 APScheduler 并在「任务」页注册可手动执行的「在线更新检查」任务。
+  - 发现新版本且未开启自动更新时，自动推送 Telegram 提醒（同一版本去重）；开启自动更新时，兼容的纯 OTA 包自动下载校验并平滑重启生效，需换 Docker 镜像的大版本仅发提醒不强更。
+- **精简重构 OTA 更新面板**：
+  - 进入「设置 → 系统与扩展 → 在线热更新 (OTA)」即自动静默检查新版本，状态标签与确认弹窗改为大白话短句，技术信息收为页脚单行灰字。
+  - 新增 4 个一键 Cron 预设按钮（每小时 / 每 6 小时 / 每 12 小时 / 每天 04:00），合并为「保存更新设置」一站式保存。
+
+---
 
 ### 🌟 [v1.35.0-plus.8] - 2026-12-28
 
