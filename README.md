@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.6-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.8-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,33 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.8] - 2026-12-28
+
+#### 🛠️ 前端滚动裁切修复与双平台更新日志解耦
+- **修复固定视口下页面底部被截断/灰块遮挡问题**：
+  - `Main` 容器补充 `min-h-0`，`html` 补充 `bg-background` 消除暗黑模式下超出一屏时的深灰底色断层。
+  - 为 `频控与巡检`（`/rate-limit`）、`系统设置`（`/config`）、`系统日志`（`/logs`）、`定时任务`（`/task`）、`注意`（`/notice`）与 `账户`（`/profile`）补齐内部弹性滚动容器（`flex-1 min-h-0 overflow-y-auto`），完整呈现全部卡片与设置项。
+- **修复影片卡片底部按钮溢出卡片边框与状态徽章换行**：`CodeCard` 底部操作栏（剧照/预告/退订/JP/编辑）改为紧凑自适应换行布局，`订阅中`/`已入库` 徽章禁止纵向折行，卡片补充 `overflow-hidden`。
+- **修复演员卡片头像尺寸不统一**：`ActorCard` 头像容器固定正方形并顶部对齐裁切（`w-28 h-28 sm:w-32 sm:h-32 object-cover object-top`），避免个别竖图或封面兜底把卡片撑高 2~3 倍。
+- **优化纯 OTA 发版速度**：新增 `arm64` 按文件 SHA256 增量 Cython 编译与缓存机制，仅重编实际改动的 `.py` 文件，纯前端或少量后端修复的发版耗时大幅缩短至数分钟。
+- **双平台更新日志同步解耦**：`scripts/sync_docs.py` 将 Docker Hub 简介更新与 GitHub 公开仓 `README.md` 同步改为独立 `try/except`，并补充 HTTP 错误详情输出，单边失败不再阻断另一边同步。
+- **纯在线 OTA 热更新包**：本版本未变更底层依赖与引导器，支持直接在 Web 设置页或 Telegram `/update` 一键平滑热更新。
+
+---
+
+### 🌟 [v1.35.0-plus.7] - 2026-12-28
+
+#### 🚀 双架构 CI/CD 自动化发版与防变砖在线热更新 (OTA)
+- **迁移至 GitHub Actions 双架构全自动打包**：支持 `linux/amd64` + `linux/arm64` 多阶段 Cython 加密编译（自动附带 Docker Hub Provenance & SBOM 安全校验），同时推送 Docker Hub 与阿里云镜像仓库并自动同步更新日志。
+- **内置防变砖在线 OTA 热更新系统**：
+  - Web「设置 → 系统与扩展 → 在线热更新 (OTA)」原生管理面板对接 `/api/v1/ota/{status,check,apply,rollback}`，支持版本/底座指纹查看、检查更新、一键热更（仅平滑重启 FastAPI，约 3~5 秒生效）、回滚上一版本/出厂底座及可选 `OTA_MIRROR_URL` GitHub 加速前缀。
+  - Telegram Bot 原生支持 `/update`（检查/按钮热更/回滚）、`/update apply` 与 `/update rollback`。
+  - 启动引导器 `app/main.py` 自动校验 `deps_hash`/`arch`/`py_abi`，并在热更新导入崩溃时自动回滚拉起。
+- **全量整合近期增强**：完整包含 `v1.35.0-plus.4`（彻底脱敏与演员空头像兜底）、`v1.35.0-plus.5`（原生 React 19 七大分类重构，下线全部外挂脚本）及 `v1.35.0-plus.6`（TRAWL / FlareSolverr v1 原生兼容）。
+- **过盾引擎拆分为独立 3 档配置**：`TRAWL_URL`（第一顺位）→ `FLARE_SOLVERR_URL`（第二顺位）→ `BYPASS_URL`（第三顺位），Web「设置 → 站点与刮削 → 全局代理与过盾」支持逐项独立测试与按优先级联合测试；CI Cython 构建启用 `-O1 -g0` 与 `arm64` 缓存复用以大幅提速双架构打包。
+
+---
 
 ### 🌟 [v1.35.0-plus.6] - 2026-12-28
 
