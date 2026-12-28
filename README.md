@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.11-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.12-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,14 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.12] - 2026-12-29
+
+#### 🛠️ 修复演员卡片名字被压缩省略
+- **移除 `ActorCard` 姓名截断**：取消 `truncate` 省略号，改为允许完整换行显示（`break-words`）并适度收窄头像宽度（`w-24 sm:w-28`），保证任何窗口宽度下姓名完整可读。
+- **演员网格改为最小宽度自适应列数**：`演员` 与 `搜索` 页的演员网格采用 `minmax(min(260px, 100%), 1fr)`，避免中等宽度窗口硬塞 3~4 列把姓名和操作按钮压挤变形；同时为 `搜索` 页影片网格补齐 `auto-rows-max`。
+
+---
 
 ### 🌟 [v1.35.0-plus.11] - 2026-12-28
 
