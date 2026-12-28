@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.9-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.10-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,15 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.10] - 2026-12-28
+
+#### 🛠️ 修复网格卡片压扁、进度条不显色与下载通知重复搜种
+- **修复演员/上新/推荐/榜单/厂牌/热门/订阅/标签全部 8 个网格页卡片压扁截断**：移除 `<Card>` 外层的 `overflow-hidden`（保留在图片容器内部）并补充 `min-h-fit`，全部网格容器补充 `auto-rows-max`，彻底恢复卡片与头像正常高度。
+- **修复巡检进度条不显色**：`频控与巡检` 与 `订阅` 页进度条填充改用显式内联尺寸与渐变背景（`#0ea5e9 → #10b981`），确保任何主题与浏览器下都清晰可见。
+- **移除下载/完成通知阶段的重复全站搜种**：`app/main_core.py` 构造【开始下载 / 完成下载】通知上下文时显式传入 `include_pt_probe=False`，不再触发多余的 PT 站点二次探测，节省站点请求配额与防频控压力。
+
+---
 
 ### 🌟 [v1.35.0-plus.9] - 2026-12-28
 
