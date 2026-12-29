@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.13-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.14-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,13 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.14] - 2026-12-29
+
+#### 🛠️ 修复 qBittorrent v5+ 添加种子误报拒绝
+- **兼容 `TorrentsAddedMetadata` 返回值**：修复 `v1.35.0-plus.13` 中按旧版字符串 `'Ok.'` 校验 `torrents_add` 返回值，导致新版 `qbittorrent-api` + qBittorrent v5.x 返回 `{'success_count': 1, 'failure_count': 0, ...}` 时误判为拒绝添加的问题（同时保留对 `'Fails.'` 及 `failure_count > 0` 的失败拦截）。
+
+---
 
 ### 🌟 [v1.35.0-plus.13] - 2026-12-29
 
