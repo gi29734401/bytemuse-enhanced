@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.14-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.15-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,15 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.15] - 2026-12-30
+
+#### ✨ 即时选种与 Web 搜种精准标注下载中版本
+- **统一接入 qBittorrent / Transmission 实时任务检测**：`get_downloader_torrents_for_code` 同时查询双下载器，修复顶部档案卡此前只查 Transmission、漏查 qBittorrent 导致仍显示 `❌ 尚未入库` 的问题；档案卡缓存命中时亦实时刷新下载状态。
+- **Telegram 即时选种精确标注下载中版本**：按精确体积（及无体积磁力标题兜底）逐条匹配候选种子，在列表标签中展示 `⏳下载中 XX%` / `⏳排队中 XX%` / `⏳已下待入库`，对应序号按钮同步标为 `⏳ N (下载中)` / `⏳ N (待入库)`；点击「全部下载」自动跳过已在下载器中的版本。
+- **Web 搜种卡片同步显示**：搜种卡片同步展示下载中 / 待入库状态徽章，并兼容读取 `in_library` 字段。
+
+---
 
 ### 🌟 [v1.35.0-plus.14] - 2026-12-29
 
