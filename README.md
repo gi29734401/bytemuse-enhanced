@@ -1,7 +1,7 @@
 # Byte-Muse 魔改增强版 (Enhanced Edition)
 
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-sloth2088%2Fbytemuse-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/sloth2088/bytemuse)
-[![Version](https://img.shields.io/badge/version-v1.35.0--plus.15-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
+[![Version](https://img.shields.io/badge/version-v1.35.0--plus.16-blue.svg)](https://hub.docker.com/r/sloth2088/bytemuse/tags)
 [![GitHub Issues](https://img.shields.io/github/issues/gi29734401/bytemuse-enhanced)](https://github.com/gi29734401/bytemuse-enhanced/issues)
 
 本仓库用于 **Byte-Muse 魔改增强版**（Docker 镜像：[sloth2088/bytemuse](https://hub.docker.com/r/sloth2088/bytemuse)）的社区反馈与版本维护，主要用于：
@@ -36,6 +36,16 @@ services:
 ---
 
 ## 📜 版本更新日志 (CHANGELOG)
+
+### 🌟 [v1.35.0-plus.16] - 2027-01-01
+
+#### ✨ 恢复搜索筛选排序栏、主站优先排序与紧凑种子卡片
+- **恢复搜索页筛选栏与会话缓存**：补回站点与标签快捷筛选胶囊（全部 / 站点 / 在库 / 下载中 / 免费 / 中文 / 无码 / 1080p / UHD）及排序下拉框（默认主站优先、做种数、下载数、体积），切换页面返回后保留搜索结果与筛选状态。
+- **修复主站排序**：后端 `search_torrents` 补传 `MAIN_SITE` 并归一化站点别名（`馒头` / `M-Team` / `mteam` 互通）；前端默认排序按 `MAIN_SITE`（未设默认馒头优先）排在最前。
+- **紧凑重构种子卡片**：将标签栏与右侧「详情 / 复制 / 下载」按钮合并为同一行并收紧内边距，消除卡片中间大片空白；按钮补充「推送中... / 已添加 ✓」状态反馈及 1080p / 720p 清晰度徽章。
+- **消除「已入库」与「待入库」冲突**：已完成做种且媒体库已入库的种子不再重复挂待入库标签；未入库但已下完的文案调整为更直观的 `⏳已下完·待入库`。
+
+---
 
 ### 🌟 [v1.35.0-plus.15] - 2026-12-30
 
